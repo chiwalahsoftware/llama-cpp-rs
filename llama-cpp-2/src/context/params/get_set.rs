@@ -807,4 +807,66 @@ impl LlamaContextParams {
     pub fn kv_unified(&self) -> bool {
         self.context_params.kv_unified
     }
+
+    /// Set the size in bytes of the device cache for mixture-of-experts expert
+    /// weights that stay in host memory (llama.cpp `moe_cache_size`,
+    /// experimental). 0 disables the cache.
+    ///
+    /// # Examples
+    ///
+    /// ```rust
+    /// # use llama_cpp_2::context::params::LlamaContextParams;
+    /// let params = LlamaContextParams::default().with_moe_cache_size(1 << 30);
+    /// assert_eq!(params.moe_cache_size(), 1 << 30);
+    /// ```
+    #[must_use]
+    pub fn with_moe_cache_size(mut self, bytes: usize) -> Self {
+        self.context_params.moe_cache_size = bytes;
+        self
+    }
+
+    /// Get the size in bytes of the mixture-of-experts device cache
+    ///
+    /// # Examples
+    ///
+    /// ```rust
+    /// # use llama_cpp_2::context::params::LlamaContextParams;
+    /// let params = LlamaContextParams::default();
+    /// assert_eq!(params.moe_cache_size(), 0);
+    /// ```
+    #[must_use]
+    pub fn moe_cache_size(&self) -> usize {
+        self.context_params.moe_cache_size
+    }
+
+    /// Set the share of mixture-of-experts cache misses computed on the CPU
+    /// instead of uploaded to the device (llama.cpp `moe_cache_cpu_share`,
+    /// experimental). 0 uploads every miss.
+    ///
+    /// # Examples
+    ///
+    /// ```rust
+    /// # use llama_cpp_2::context::params::LlamaContextParams;
+    /// let params = LlamaContextParams::default().with_moe_cache_cpu_share(0.5);
+    /// assert_eq!(params.moe_cache_cpu_share(), 0.5);
+    /// ```
+    #[must_use]
+    pub fn with_moe_cache_cpu_share(mut self, share: f32) -> Self {
+        self.context_params.moe_cache_cpu_share = share;
+        self
+    }
+
+    /// Get the share of mixture-of-experts cache misses computed on the CPU
+    ///
+    /// # Examples
+    ///
+    /// ```rust
+    /// # use llama_cpp_2::context::params::LlamaContextParams;
+    /// let params = LlamaContextParams::default();
+    /// let _ = params.moe_cache_cpu_share();
+    /// ```
+    #[must_use]
+    pub fn moe_cache_cpu_share(&self) -> f32 {
+        self.context_params.moe_cache_cpu_share
+    }
 }
